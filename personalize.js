@@ -512,10 +512,18 @@
 
   /* ------------------------------ التشغيل ------------------------------ */
 
+  /* لوحة التخصيص بتظهر في نسخة الديمو بس (?demo=1). دعوة الضيف الحقيقية
+     بتطلع نضيفة من غير الزرار واللوحة خالص، واللوحة مش بتتبني في الـDOM. */
+  function isDemo() {
+    var flag = new URLSearchParams(window.location.search).get('demo');
+    return flag !== null && flag !== '0' && flag !== 'false';
+  }
+
   function init() {
+    mountSlots();
+    if (!isDemo()) return;
     buildPanel();
     claimMusicButton();
-    mountSlots();
   }
 
   if (document.readyState === 'loading') {
