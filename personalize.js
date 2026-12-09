@@ -512,16 +512,23 @@
 
   /* ------------------------------ التشغيل ------------------------------ */
 
-  /* لوحة التخصيص بتظهر في نسخة الديمو بس (?demo=1). دعوة الضيف الحقيقية
-     بتطلع نضيفة من غير الزرار واللوحة خالص، واللوحة مش بتتبني في الـDOM. */
-  function isDemo() {
-    var flag = new URLSearchParams(window.location.search).get('demo');
-    return flag !== null && flag !== '0' && flag !== 'false';
+  /* لوحة التخصيص بتظهر افتراضيًا في كل التصميمات، وبتختفي خالص لما اللينك
+     يبقى دعوة موجهة لضيف (?to=...): ساعتها مفيش زرار ولا لوحة في الـDOM. */
+  function isGuestLink() {
+    var params = new URLSearchParams(window.location.search);
+    return ['to', 'guest', 'name'].some(function (key) {
+      var value = params.get(key);
+      return value !== null && value.trim() !== '';
+    });
+  }
+
+  function showPanel() {
+    return !isGuestLink();
   }
 
   function init() {
     mountSlots();
-    if (!isDemo()) return;
+    if (!showPanel()) return;
     buildPanel();
     claimMusicButton();
   }
